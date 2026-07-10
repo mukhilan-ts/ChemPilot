@@ -1,0 +1,326 @@
+{
+  "equipment": {
+    "reactor": {
+      "title": "Reactor",
+      "definition": "A reactor is a vessel or container in which chemical reactions are carried out under controlled conditions of temperature, pressure, residence time, and catalyst activity.",
+      "types": ["CSTR (Continuous Stirred Tank Reactor)", "PFR (Plug Flow Reactor)", "Fixed Bed Reactor", "Fluidized Bed Reactor", "Batch Reactor"],
+      "key_parameters": {
+        "Temperature": "Controls reaction rate and selectivity; higher T generally increases rate but may reduce selectivity",
+        "Pressure": "Affects gas-phase reactions significantly; high P favors fewer moles of gas",
+        "Residence Time": "Time reactants spend inside the reactor; tau = V/Q",
+        "Space Velocity": "WHSV or LHSV; measure of feed throughput relative to catalyst",
+        "Conversion": "Fraction of feed converted to products; X = (F_in - F_out)/F_in",
+        "Selectivity": "Ratio of desired product formed to feed consumed"
+      },
+      "design_equations": {
+        "CSTR": "V = F_A0 * X / (-r_A)",
+        "PFR": "V = integral(F_A0 * dX / (-r_A))",
+        "Conversion": "X = (C_A0 - C_A) / C_A0"
+      },
+      "industrial_applications": ["FCCU Riser Reactor", "Hydrotreating Reactor", "Catalytic Reformer", "Polymerization Reactor", "Hydrocracker", "Ammonia Synthesis Converter"],
+      "safety_considerations": "Runaway reactions, pressure relief systems, quench systems, temperature monitoring with multiple thermocouples",
+      "keywords": ["reactor", "reaction", "conversion", "catalyst", "CSTR", "PFR", "residence time", "selectivity", "riser", "bed"]
+    },
+    "furnace": {
+      "title": "Furnace / Fired Heater",
+      "definition": "A furnace or fired heater is a direct-fired heat transfer device that uses combustion of fuel to heat process fluids to high temperatures required for downstream processing.",
+      "types": ["Box-type Furnace", "Cylindrical Furnace", "Cabin Furnace", "Reformer Furnace"],
+      "key_parameters": {
+        "Fired Duty": "Total heat released by combustion, expressed in MMBtu/hr or MW",
+        "Thermal Efficiency": "Ratio of heat absorbed by process to total heat released; typically 85-92%",
+        "Bridgewall Temperature": "Temperature of flue gas at the exit of the radiant section",
+        "Excess Air": "Percentage of air above stoichiometric requirement; typically 10-25%",
+        "Tube Metal Temperature": "Critical parameter to prevent metallurgical failure and coking",
+        "Coil Outlet Temperature (COT)": "Temperature of process fluid leaving the furnace coil"
+      },
+      "design_equations": {
+        "Heat Duty": "Q = m_dot * Cp * (T_out - T_in)",
+        "Efficiency": "eta = Q_absorbed / Q_fired",
+        "Excess Air": "EA% = (actual_air - stoich_air) / stoich_air * 100"
+      },
+      "industrial_applications": ["Crude Distillation Unit preheat", "Vacuum Distillation", "Catalytic Reformer charge heater", "Thermal cracking", "Steam reforming"],
+      "safety_considerations": "Flame failure detection, excess air control to prevent fuel-rich operation, explosion risk, CO monitoring, decoking procedures",
+      "keywords": ["furnace", "fired heater", "heater", "combustion", "thermal", "preheat", "coil", "radiant", "convection", "flue gas", "COT", "fired duty"]
+    },
+    "separator": {
+      "title": "Separator / Vessel",
+      "definition": "A separator is a pressure vessel used to separate a mixture of gas, liquid, and sometimes solid phases based on differences in density and phase behavior.",
+      "types": ["Two-Phase Separator (Gas-Liquid)", "Three-Phase Separator (Gas-Oil-Water)", "Flash Drum", "Knockout Drum", "Degasser"],
+      "key_parameters": {
+        "Operating Pressure": "Determines phase equilibrium; higher P increases liquid recovery",
+        "Operating Temperature": "Controls vapor-liquid equilibrium",
+        "L/D Ratio": "Length to diameter ratio; typically 3:1 to 5:1 for horizontal vessels",
+        "Residence Time": "Time for liquid-gas disengagement; typically 3-5 minutes",
+        "Liquid Level": "Controlled by LIC to maintain proper residence time",
+        "Demister Pad": "Mesh pad to coalesce liquid droplets from vapor"
+      },
+      "design_equations": {
+        "Vapor Velocity": "u_max = K * sqrt((rho_L - rho_V) / rho_V)",
+        "Vessel Volume": "V = Q_L * tau",
+        "K-factor": "Souders-Brown coefficient, typically 0.03-0.12 m/s"
+      },
+      "industrial_applications": ["FCCU Main Fractionator feed drum", "HP/LP Separators in hydrotreating", "Three-phase test separators", "Compressor suction drums"],
+      "safety_considerations": "High-level trips, pressure relief valves, interface level control for three-phase, sand/solids accumulation",
+      "keywords": ["separator", "vessel", "drum", "flash", "knockout", "three-phase", "two-phase", "gas-liquid", "separation", "demister"]
+    },
+    "distillation_column": {
+      "title": "Distillation Column",
+      "definition": "A distillation column is a vertical pressure vessel containing trays or packing that separates mixtures based on differences in relative volatility, allowing lighter components to rise as vapor and heavier ones to fall as liquid.",
+      "types": ["Tray Column (Sieve, Valve, Bubble Cap)", "Packed Column (Random/Structured Packing)", "Vacuum Column", "Atmospheric Column", "Stripper"],
+      "key_parameters": {
+        "Number of Theoretical Stages": "Separation efficiency measure; more stages = sharper separation",
+        "Reflux Ratio": "L/D ratio; controls separation vs energy consumption",
+        "Feed Stage Location": "Optimal feed tray minimizes energy requirements",
+        "Reboiler Duty": "Heat input at the bottom; drives vapor generation",
+        "Condenser Duty": "Heat removed at top; controls overhead product",
+        "Tray Efficiency": "Actual vs theoretical stage performance; typically 60-80%",
+        "Flooding Velocity": "Maximum vapor velocity before column loses separation efficiency"
+      },
+      "design_equations": {
+        "Fenske Equation": "N_min = log[(x_D/x_B)(1-x_B)/(1-x_D)] / log(alpha)",
+        "Underwood Equation": "Sum(alpha_i * z_i / (alpha_i - phi)) = 1 - q",
+        "Material Balance": "F = D + B, F*z = D*x_D + B*x_B"
+      },
+      "industrial_applications": ["Crude Atmospheric Distillation (ADU)", "Vacuum Distillation Unit (VDU)", "Stabilizer columns", "Debutanizer", "Splitter columns", "Main Fractionator in FCCU"],
+      "safety_considerations": "Flooding detection, tray damage, reboiler fouling, overhead condenser fouling, pressure relief",
+      "keywords": ["distillation", "column", "tray", "packing", "reflux", "reboiler", "condenser", "fractionation", "separation", "overhead", "bottoms", "stripper", "splitter"]
+    },
+    "heat_exchanger": {
+      "title": "Heat Exchanger",
+      "definition": "A heat exchanger is a device that transfers thermal energy between two or more fluids at different temperatures without mixing them, used for heating, cooling, condensing, or vaporizing process streams.",
+      "types": ["Shell and Tube", "Plate Heat Exchanger", "Air Cooler (Fin-fan)", "Double Pipe", "Kettle Reboiler", "Thermosiphon Reboiler"],
+      "key_parameters": {
+        "LMTD": "Log Mean Temperature Difference; driving force for heat transfer",
+        "Overall Heat Transfer Coefficient (U)": "Combined resistance of tube wall, fluids, and fouling; W/m².K",
+        "Heat Duty (Q)": "Q = U * A * LMTD; total heat transferred",
+        "Fouling Factor": "Resistance due to scale/deposits; reduces U over time",
+        "Shell-side / Tube-side ΔP": "Pressure drop through exchanger; affects pumping costs",
+        "NTU": "Number of Transfer Units; dimensionless design parameter"
+      },
+      "design_equations": {
+        "Heat Duty": "Q = m * Cp * (T_in - T_out) = U * A * LMTD",
+        "LMTD": "LMTD = (ΔT1 - ΔT2) / ln(ΔT1/ΔT2)",
+        "Effectiveness": "epsilon = Q_actual / Q_max"
+      },
+      "industrial_applications": ["Crude preheat train", "Product coolers", "Feed-effluent exchangers in reformers", "Overhead condensers", "Reboilers"],
+      "safety_considerations": "Tube leaks causing cross-contamination, thermal shock, corrosion under deposits, vibration-induced tube failure",
+      "keywords": ["heat exchanger", "exchanger", "shell tube", "LMTD", "fouling", "condenser", "reboiler", "cooler", "preheater", "fin fan", "air cooler", "thermal"]
+    },
+    "pump": {
+      "title": "Pump",
+      "definition": "A pump is a mechanical device that transfers energy to a liquid, increasing its pressure, velocity, or elevation to move it through a process system against resistance.",
+      "types": ["Centrifugal Pump", "Reciprocating Pump", "Gear Pump", "Screw Pump", "Diaphragm Pump"],
+      "key_parameters": {
+        "Head": "Pressure energy imparted to the fluid, expressed in meters of fluid",
+        "Flow Rate": "Volumetric throughput in m³/hr or gpm",
+        "NPSH (Net Positive Suction Head)": "Minimum suction pressure to prevent cavitation",
+        "Efficiency": "Ratio of hydraulic power output to shaft power input; typically 60-85%",
+        "BEP (Best Efficiency Point)": "Design point where pump operates most efficiently",
+        "Specific Speed": "Dimensionless parameter relating flow, head, and speed"
+      },
+      "design_equations": {
+        "Hydraulic Power": "P = rho * g * Q * H",
+        "Specific Speed": "Ns = N * sqrt(Q) / H^(3/4)",
+        "NPSH Available": "NPSHa = (P_suction - P_vapor) / (rho * g)"
+      },
+      "industrial_applications": ["Product transfer pumps", "Reflux pumps", "Boiler feed pumps", "Charge pumps", "Circulating pumps"],
+      "safety_considerations": "Cavitation damage, dry running protection, mechanical seal failure, overpressure on discharge, minimum flow protection",
+      "keywords": ["pump", "centrifugal", "reciprocating", "head", "NPSH", "cavitation", "flow", "pressure", "hydraulic", "BEP"]
+    },
+    "compressor": {
+      "title": "Compressor",
+      "definition": "A compressor is a mechanical device that increases the pressure of a gas by reducing its volume, enabling gas transport, refrigeration cycles, and process reactions requiring high pressure.",
+      "types": ["Centrifugal Compressor", "Reciprocating Compressor", "Axial Compressor", "Screw Compressor", "Diaphragm Compressor"],
+      "key_parameters": {
+        "Compression Ratio": "Ratio of discharge to suction pressure per stage",
+        "Polytropic Efficiency": "Actual vs ideal compression work; typically 75-87%",
+        "Inlet Flow (ACFM)": "Actual cubic feet per minute at suction conditions",
+        "Surge Line": "Minimum flow boundary; operation below causes damaging flow reversal",
+        "Interstage Cooling": "Heat removal between stages reduces power and protects seals",
+        "Molecular Weight": "Critical for centrifugal compressor performance calculation"
+      },
+      "design_equations": {
+        "Adiabatic Work": "W = (gamma/(gamma-1)) * R * T1 * [(P2/P1)^((gamma-1)/gamma) - 1]",
+        "Compression Ratio per stage": "r = (P_discharge / P_suction)^(1/n_stages)",
+        "Power": "P = m_dot * W / eta_polytropic"
+      },
+      "industrial_applications": ["Recycle gas compressors (hydrotreating, reformer)", "Wet gas compressor (FCCU)", "Instrument air compressors", "Refrigeration compressors"],
+      "safety_considerations": "Surge protection and anti-surge control, vibration monitoring, lube oil systems, seal gas systems, over-speed trips",
+      "keywords": ["compressor", "compression", "surge", "centrifugal", "reciprocating", "gas", "pressure ratio", "polytropic", "intercooler", "recycle gas"]
+    }
+  },
+  "processes": {
+    "fccu": {
+      "title": "Fluid Catalytic Cracking Unit (FCCU)",
+      "definition": "The FCCU is a refinery conversion unit that cracks heavy vacuum gas oil (VGO) into lighter, more valuable products like gasoline, LPG, and diesel using a fluidized catalyst at high temperatures.",
+      "feed": "Vacuum Gas Oil (VGO), Atmospheric Residue, Deasphalted Oil",
+      "products": ["FCC Gasoline (high octane)", "LPG (C3/C4 olefins)", "Light Cycle Oil (LCO)", "Heavy Cycle Oil (HCO)", "Slurry Oil", "Coke (burned in regenerator)"],
+      "key_sections": {
+        "Riser Reactor": "Short contact time reactor where catalytic cracking occurs at 500-550°C; catalyst to oil ratio 5-8",
+        "Regenerator": "Burns coke off spent catalyst at 680-720°C to restore activity",
+        "Main Fractionator": "Separates cracked products by boiling range",
+        "Gas Concentration Unit": "Recovers LPG, dry gas from main fractionator vapors"
+      },
+      "operating_conditions": {
+        "Riser Temperature": "500-550°C",
+        "Regenerator Temperature": "680-720°C",
+        "Reactor Pressure": "1.5-2.5 bar",
+        "Catalyst-to-Oil Ratio": "5-8 kg/kg",
+        "Contact Time": "2-5 seconds"
+      },
+      "importance": "FCCU is often called the 'cash cow' of the refinery due to its ability to convert low-value heavy oils into high-value gasoline and olefins.",
+      "keywords": ["FCCU", "FCC", "fluid catalytic cracking", "riser", "regenerator", "coke", "catalyst", "VGO", "gasoline", "LPG", "cracking"]
+    },
+    "ccru": {
+      "title": "Continuous Catalytic Reforming Unit (CCRU)",
+      "definition": "The CCRU converts low-octane naphtha into high-octane reformate and hydrogen using platinum-rhenium or platinum-tin catalysts through a series of reactions including dehydrogenation, isomerization, and cyclization.",
+      "feed": "Hydrotreated straight-run naphtha (C6-C10, boiling range 80-180°C)",
+      "products": ["Reformate (high octane, RON 95-105)", "Hydrogen (high purity, ~90%)", "LPG (C3/C4)", "Light ends"],
+      "key_reactions": {
+        "Dehydrogenation": "Naphthenes → Aromatics + H2 (endothermic, main H2 producer)",
+        "Isomerization": "n-Paraffins → iso-Paraffins (octane improvement)",
+        "Cyclization/Aromatization": "n-Paraffins → Aromatics (endothermic)",
+        "Hydrocracking": "Heavy paraffins → lighter paraffins (undesired, reduces yield)"
+      },
+      "operating_conditions": {
+        "Temperature": "490-530°C",
+        "Pressure": "3-35 bar (CCR at low pressure ~3-7 bar)",
+        "H2/HC Ratio": "2-5 mol/mol",
+        "LHSV": "1-3 hr⁻¹"
+      },
+      "importance": "CCRU is critical for producing high-octane gasoline blending components and hydrogen for hydrotreating units.",
+      "keywords": ["CCRU", "CCR", "catalytic reforming", "reformer", "naphtha", "reformate", "hydrogen", "octane", "platinum", "dehydrogenation", "aromatization"]
+    },
+    "hydrotreating": {
+      "title": "Hydrotreating Unit (HDT)",
+      "definition": "Hydrotreating uses hydrogen at elevated temperature and pressure over a cobalt-molybdenum or nickel-molybdenum catalyst to remove sulfur, nitrogen, oxygen, and metals from petroleum fractions.",
+      "feed": "Naphtha, Kerosene, Diesel, VGO, Residue",
+      "products": ["Hydrotreated product (low S, N)", "H2S (sent to SRU)", "NH3", "Light ends"],
+      "key_reactions": {
+        "HDS": "R-SH + H2 → R-H + H2S (Hydrodesulfurization)",
+        "HDN": "R-NH2 + H2 → R-H + NH3 (Hydrodenitrogenation)",
+        "HDO": "R-OH + H2 → R-H + H2O (Hydrodeoxygenation)",
+        "Saturation": "Olefins + H2 → Paraffins"
+      },
+      "operating_conditions": {
+        "Temperature": "300-400°C",
+        "Pressure": "30-80 bar",
+        "H2/HC Ratio": "100-500 Nm³/m³",
+        "LHSV": "0.5-4 hr⁻¹"
+      },
+      "importance": "Hydrotreating is essential for meeting ultra-low sulfur fuel specifications (ULSD < 10 ppm S) and protecting downstream catalysts.",
+      "keywords": ["hydrotreating", "HDT", "hydrodesulfurization", "HDS", "sulfur removal", "hydrogen", "CoMo", "NiMo", "ULSD", "desulfurization"]
+    },
+    "sru": {
+      "title": "Sulfur Recovery Unit (SRU)",
+      "definition": "The SRU converts hydrogen sulfide (H2S) from acid gas streams into elemental sulfur via the Claus process, preventing atmospheric H2S emissions and recovering valuable sulfur.",
+      "feed": "Acid gas (H2S + CO2) from amine units and sour water strippers",
+      "products": ["Liquid sulfur (molten)", "Tail gas (sent to TGTU)"],
+      "key_reactions": {
+        "Thermal Stage": "H2S + 1.5 O2 → SO2 + H2O (furnace at 1000-1400°C)",
+        "Claus Reaction": "2H2S + SO2 → 3S + 2H2O (catalytic stages at 200-350°C)"
+      },
+      "operating_conditions": {
+        "Thermal Furnace": "1000-1400°C",
+        "Catalytic Stage 1": "200-250°C",
+        "Catalytic Stage 2": "160-200°C",
+        "Overall Efficiency": "94-97% (3-stage Claus)"
+      },
+      "importance": "Environmental regulation compliance; H2S is extremely toxic (IDLH = 50 ppm). SRU is a critical safety and environmental unit.",
+      "keywords": ["SRU", "sulfur recovery", "Claus process", "H2S", "hydrogen sulfide", "sulfur", "acid gas", "amine", "tail gas", "TGTU"]
+    },
+    "pru": {
+      "title": "Propylene Recovery Unit (PRU)",
+      "definition": "The PRU separates propylene from propane in the C3 stream produced by FCCU and other cracking units, producing polymer-grade or chemical-grade propylene.",
+      "feed": "C3 mixed stream (propylene + propane from FCCU/steam cracker)",
+      "products": ["Polymer-grade propylene (99.5%+ purity)", "Propane (LPG)"],
+      "key_equipment": {
+        "C3 Splitter": "Large distillation column with 150-200 trays; separates propylene (bp -47.6°C) from propane (bp -42.1°C)",
+        "Refrigeration System": "Required for condensing overhead at low temperature"
+      },
+      "operating_conditions": {
+        "Column Pressure": "16-20 bar",
+        "Top Temperature": "-25 to -30°C",
+        "Bottom Temperature": "40-50°C",
+        "Reflux Ratio": "10-20 (high due to close boiling points)"
+      },
+      "importance": "Propylene is a critical petrochemical feedstock for polypropylene, acrylonitrile, and oxo-alcohols.",
+      "keywords": ["PRU", "propylene", "propane", "C3 splitter", "propylene recovery", "polymer grade", "FCCU", "LPG", "splitter"]
+    },
+    "material_balance": {
+      "title": "Material Balance",
+      "definition": "A material balance (or mass balance) is an application of conservation of mass to the analysis of physical and chemical processes. It states that the total mass entering a system equals the total mass leaving plus any accumulation within the system.",
+      "general_form": "Input + Generation = Output + Consumption + Accumulation",
+      "steady_state": "At steady state: Input + Generation = Output + Consumption",
+      "no_reaction": "For physical processes (no reaction): Input = Output",
+      "key_concepts": {
+        "Basis": "Reference quantity (e.g., 1 hour, 100 kg feed) for calculation",
+        "System Boundary": "Defines what is inside and outside the balance envelope",
+        "Tie Component": "Non-reacting component used as reference in balances with recycle",
+        "Recycle Ratio": "Ratio of recycle stream to fresh feed",
+        "Bypass": "Fraction of feed that bypasses a unit operation",
+        "Purge": "Stream removed to prevent buildup of inerts"
+      },
+      "degree_of_freedom": "DOF = Number of unknowns - Number of independent equations; DOF=0 for solvable system",
+      "keywords": ["material balance", "mass balance", "conservation", "steady state", "recycle", "bypass", "purge", "DOF", "tie component", "input output"]
+    },
+    "energy_balance": {
+      "title": "Energy Balance",
+      "definition": "An energy balance applies the first law of thermodynamics to process systems, accounting for all forms of energy including heat, work, kinetic energy, and potential energy.",
+      "general_form": "Q - W = ΔH + ΔKE + ΔPE",
+      "for_open_systems": "Q - W_s = ΔH = H_out - H_in",
+      "key_concepts": {
+        "Enthalpy": "H = U + PV; state function used for open system energy balances",
+        "Heat Capacity": "Cp = dH/dT at constant pressure; varies with temperature",
+        "Heat of Reaction": "ΔH_rxn; exothermic (negative) or endothermic (positive)",
+        "Heat of Vaporization": "Energy required to vaporize a liquid at its boiling point",
+        "Adiabatic": "No heat exchange with surroundings; Q = 0",
+        "Isothermal": "Constant temperature operation"
+      },
+      "keywords": ["energy balance", "enthalpy", "heat duty", "thermodynamics", "first law", "heat capacity", "Cp", "exothermic", "endothermic", "adiabatic"]
+    },
+    "absorption": {
+      "title": "Absorption",
+      "definition": "Absorption is a mass transfer operation where one or more components from a gas phase are transferred into a liquid solvent, used for gas treating, acid gas removal, and product recovery.",
+      "types": ["Physical absorption (solubility-based)", "Chemical absorption (reactive)"],
+      "industrial_examples": {
+        "Amine Treating": "MEA/DEA/MDEA absorbs H2S and CO2 from gas streams",
+        "CO2 Capture": "Removes CO2 from flue gas or synthesis gas",
+        "Gas Drying": "Glycol (TEG) absorbs water vapor from natural gas"
+      },
+      "key_parameters": {
+        "L/G Ratio": "Liquid to gas flow ratio; controls absorption efficiency",
+        "Number of Transfer Units (NTU)": "Measure of separation difficulty",
+        "Height of Transfer Unit (HTU)": "Height of packing equivalent to one theoretical stage"
+      },
+      "keywords": ["absorption", "absorber", "amine", "MEA", "DEA", "MDEA", "CO2", "H2S", "gas treating", "scrubber", "packing", "NTU", "HTU"]
+    },
+    "distillation": {
+      "title": "Distillation",
+      "definition": "Distillation is the separation of a mixture based on differences in volatility of components. The mixture is partially vaporized and the vapor enriched in more volatile components is condensed to give a product different in composition from the original mixture.",
+      "key_concepts": {
+        "Relative Volatility": "alpha = (y_A/x_A) / (y_B/x_B); measure of ease of separation",
+        "Bubble Point": "Temperature at which first bubble of vapor forms",
+        "Dew Point": "Temperature at which first drop of liquid condenses",
+        "McCabe-Thiele": "Graphical method for binary distillation design",
+        "Theoretical Stage": "Ideal equilibrium stage where vapor and liquid leave in equilibrium"
+      },
+      "keywords": ["distillation", "relative volatility", "bubble point", "dew point", "McCabe-Thiele", "theoretical stage", "VLE", "vapor-liquid equilibrium", "separation"]
+    },
+    "process_safety": {
+      "title": "Process Safety",
+      "definition": "Process safety is the discipline that focuses on preventing fires, explosions, and accidental chemical releases at process facilities, using a combination of engineering controls, safety systems, and management practices.",
+      "key_concepts": {
+        "HAZOP": "Hazard and Operability Study; systematic process hazard identification using guide words",
+        "LOPA": "Layer of Protection Analysis; quantifies risk reduction from safety layers",
+        "SIL": "Safety Integrity Level; IEC 61511 standard for safety instrumented systems",
+        "PSV/PRV": "Pressure Safety/Relief Valve; primary mechanical overpressure protection",
+        "BLEVE": "Boiling Liquid Expanding Vapor Explosion; occurs when pressurized liquid container fails",
+        "Bow-Tie Analysis": "Visual risk assessment tool showing threats, barriers, and consequences",
+        "MOC": "Management of Change; process for safely managing modifications"
+      },
+      "layers_of_protection": ["Process design (inherent safety)", "BPCS (Basic Process Control System)", "Alarms and operator response", "SIS (Safety Instrumented System)", "Physical protection (PRV, rupture disk)", "Dike/bund containment", "Emergency response"],
+      "keywords": ["process safety", "HAZOP", "SIL", "PSV", "PRV", "relief valve", "LOPA", "SIS", "BLEVE", "MOC", "safety", "hazard", "risk", "explosion", "fire"]
+    }
+  }
+}
